@@ -130,5 +130,23 @@
     "why": "a negative time",
     "document": "trace-thrown.json",
     "set": { "/ms": -1 }
+  },
+  {
+    "why": "a stage's file from the root of a machine",
+    "document": "pipeline-users.json",
+    "set": {
+      "/stages/0/file": "/home/someone/app/src/Api.php",
+      "/stages/0/line": 12
+    }
+  },
+  {
+    "why": "a stage's line with no file",
+    "document": "pipeline-users.json",
+    "set": { "/stages/0/line": 12 }
+  },
+  {
+    "why": "a stage's line not a positive number",
+    "document": "pipeline-users.json",
+    "set": { "/stages/0/file": "src/Api.php", "/stages/0/line": 0 }
   }
 ]

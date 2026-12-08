@@ -11,6 +11,18 @@ export type TypeNames = TypeName[];
 export type StageId = string;
 export type StageKind =
   "step" | "tee" | "handler" | "pipeline" | "choose" | "all" | "each" | "validateAll" | "validateEach";
+/**
+ * Where something is written: the file, relative to the project (src/Users/GetUser.php), or its name only. Never a path from a machine's root.
+ */
+export type File = string;
+/**
+ * The line in the file: of an __invoke(), method, function or closure.
+ */
+export type Line = number;
+/**
+ * The class whose __invoke() makes the pipeline, by its full name.
+ */
+export type MadeBy = string;
 
 /**
  * A pipeline (turnout.pipeline/1): its stages in order, with both tracks worked out, so a reader needs no reasoning about types.
@@ -40,6 +52,9 @@ export interface PipelineDocument {
    */
   broken: boolean;
   stages: Stage[];
+  madeBy?: MadeBy;
+  file?: File;
+  line?: Line;
 }
 export interface Stage {
   id: StageId;
@@ -49,9 +64,11 @@ export interface Stage {
    */
   title: string;
   /**
-   * Its class, or a closure with its file and line.
+   * Its class (its full name), its function or method, or a closure with its file's name and line.
    */
   detail: string;
+  file?: File;
+  line?: Line;
   inputType: TypeName;
   value: TypeNames;
   errors: TypeNames;
@@ -90,6 +107,9 @@ export interface Pipeline {
   throws: StageId | null;
   broken: boolean;
   stages: Stage[];
+  madeBy?: MadeBy;
+  file?: File;
+  line?: Line;
 }
 
 /**

@@ -47,8 +47,12 @@
       "type": "boolean",
       "description": "Whether a BrokenPipe can leave it."
     },
-    "stages": { "type": "array", "items": { "$ref": "#/$defs/stage" } }
+    "stages": { "type": "array", "items": { "$ref": "#/$defs/stage" } },
+    "madeBy": { "$ref": "#/$defs/madeBy" },
+    "file": { "$ref": "#/$defs/file" },
+    "line": { "$ref": "#/$defs/line" }
   },
+  "dependentRequired": { "file": ["madeBy"], "line": ["file"] },
   "$defs": {
     "type": {
       "title": "TypeName",
@@ -61,6 +65,24 @@
       "type": "array",
       "items": { "$ref": "#/$defs/type" },
       "uniqueItems": true
+    },
+    "file": {
+      "title": "File",
+      "type": "string",
+      "pattern": "^[^/]",
+      "description": "Where something is written: the file, relative to the project (src/Users/GetUser.php), or its name only. Never a path from a machine's root."
+    },
+    "line": {
+      "title": "Line",
+      "type": "integer",
+      "minimum": 1,
+      "description": "The line in the file: of an __invoke(), method, function or closure."
+    },
+    "madeBy": {
+      "title": "MadeBy",
+      "type": "string",
+      "minLength": 1,
+      "description": "The class whose __invoke() makes the pipeline, by its full name."
     },
     "stageId": {
       "title": "StageId",
@@ -94,13 +116,18 @@
           "oneOf": [{ "$ref": "#/$defs/stageId" }, { "type": "null" }]
         },
         "broken": { "type": "boolean" },
-        "stages": { "type": "array", "items": { "$ref": "#/$defs/stage" } }
-      }
+        "stages": { "type": "array", "items": { "$ref": "#/$defs/stage" } },
+        "madeBy": { "$ref": "#/$defs/madeBy" },
+        "file": { "$ref": "#/$defs/file" },
+        "line": { "$ref": "#/$defs/line" }
+      },
+      "dependentRequired": { "file": ["madeBy"], "line": ["file"] }
     },
     "stage": {
       "title": "Stage",
       "type": "object",
       "additionalProperties": false,
+      "dependentRequired": { "line": ["file"] },
       "required": [
         "id",
         "kind",
@@ -134,8 +161,10 @@
         },
         "detail": {
           "type": "string",
-          "description": "Its class, or a closure with its file and line."
+          "description": "Its class (its full name), its function or method, or a closure with its file's name and line."
         },
+        "file": { "$ref": "#/$defs/file" },
+        "line": { "$ref": "#/$defs/line" },
         "inputType": {
           "$ref": "#/$defs/type",
           "description": "The type it takes."
