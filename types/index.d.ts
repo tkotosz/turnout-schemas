@@ -49,9 +49,17 @@ export interface Stage {
    */
   title: string;
   /**
-   * Its class, or a closure with its file and line.
+   * Its class (its full name), its function or method, or a closure with its file's name and line.
    */
   detail: string;
+  /**
+   * Where it is written, when known: the file, relative to the project (src/Users/GetUser.php), or its name only. Never a path from a machine's root.
+   */
+  file?: string;
+  /**
+   * The line of its __invoke(), method, function or closure in the file.
+   */
+  line?: number;
   inputType: TypeName;
   value: TypeNames;
   errors: TypeNames;

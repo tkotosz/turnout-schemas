@@ -101,6 +101,7 @@
       "title": "Stage",
       "type": "object",
       "additionalProperties": false,
+      "dependentRequired": { "line": ["file"] },
       "required": [
         "id",
         "kind",
@@ -134,7 +135,17 @@
         },
         "detail": {
           "type": "string",
-          "description": "Its class, or a closure with its file and line."
+          "description": "Its class (its full name), its function or method, or a closure with its file's name and line."
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^[^/]",
+          "description": "Where it is written, when known: the file, relative to the project (src/Users/GetUser.php), or its name only. Never a path from a machine's root."
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The line of its __invoke(), method, function or closure in the file."
         },
         "inputType": {
           "$ref": "#/$defs/type",

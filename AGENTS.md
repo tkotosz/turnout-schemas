@@ -4,7 +4,8 @@ The JSON Schemas of the two documents the pipeline library writes (`turnout.pipe
 `turnout.trace/1`), for PHP (Composer) and JavaScript (npm) alike.
 
 - `pipeline.schema.json`, `trace.schema.json`: the contract. Strict (`additionalProperties: false`):
-  a new field means a new format version. Changing one: change the library's writer and its docs
+  a new field means a new format version (before the first release, optional fields such as a
+  stage's `file` and `line` were added to `/1`: no reader had been published). Changing one: change the library's writer and its docs
   (`docs/json.md`) with it, run `npm run types`, commit `types/index.d.ts`.
 - Tests: `vendor/bin/phpunit` (opis/json-schema), `vendor/bin/phpstan analyse` (level max),
   `npm test` (ajv; also checks `types/index.d.ts` is what the schemas give). Both suites read
