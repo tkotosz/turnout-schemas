@@ -10,7 +10,7 @@ import addFormats from 'ajv-formats';
 const root = new URL('../', import.meta.url);
 const read = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 
-const ajv = new Ajv2020({ allErrors: true });
+const ajv = new Ajv2020({ allErrors: true, allowUnionTypes: true });
 addFormats(ajv);
 const validate = {
   pipeline: ajv.compile(await read('pipeline.schema.json')),

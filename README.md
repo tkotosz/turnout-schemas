@@ -44,7 +44,7 @@ import addFormats from 'ajv-formats';
 import pipelineSchema from '@turnout/schemas/pipeline.schema.json' with { type: 'json' };
 import type { PipelineDocument } from '@turnout/schemas/types';
 
-const ajv = new Ajv2020();
+const ajv = new Ajv2020({ allowUnionTypes: true });   // a value kept in full is any JSON
 addFormats(ajv);
 const isPipeline = ajv.compile<PipelineDocument>(pipelineSchema);
 ```
