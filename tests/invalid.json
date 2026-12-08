@@ -1,0 +1,134 @@
+[
+  {
+    "why": "another format",
+    "document": "pipeline-users.json",
+    "set": { "/format": "turnout.pipeline/2" }
+  },
+  {
+    "why": "no version",
+    "document": "pipeline-users.json",
+    "remove": ["/version"]
+  },
+  {
+    "why": "a version not a 12-character hash",
+    "document": "pipeline-users.json",
+    "set": { "/version": "v1" }
+  },
+  {
+    "why": "a field the format does not have",
+    "document": "pipeline-users.json",
+    "set": { "/color": "red" }
+  },
+  {
+    "why": "a nested pipeline with a format",
+    "document": "pipeline-users.json",
+    "set": {
+      "/stages/0/choices/0/stages/5/pipeline/format": "turnout.pipeline/1"
+    }
+  },
+  {
+    "why": "a stage of an unknown kind",
+    "document": "pipeline-users.json",
+    "set": { "/stages/0/kind": "loop" }
+  },
+  {
+    "why": "a stage id not a position",
+    "document": "pipeline-users.json",
+    "set": { "/stages/1/id": "step-1" }
+  },
+  {
+    "why": "a part name with a bare dot in an id",
+    "document": "pipeline-users.json",
+    "set": { "/stages/1/id": "4.a.b.1" }
+  },
+  {
+    "why": "a route to neither a stage nor out",
+    "document": "pipeline-web.json",
+    "set": { "/stages/0/routes/Unreadable": "the end" }
+  },
+  {
+    "why": "a handler without the errors it takes",
+    "document": "pipeline-web.json",
+    "remove": ["/stages/3/takes"]
+  },
+  {
+    "why": "a step with the errors it takes",
+    "document": "pipeline-web.json",
+    "set": { "/stages/0/takes": ["Unreadable"] }
+  },
+  {
+    "why": "a step holding a pipeline",
+    "document": "pipeline-web.json",
+    "set": {
+      "/stages/0/pipeline": {
+        "name": "x",
+        "inputType": "X",
+        "value": [],
+        "errors": [],
+        "throws": null,
+        "broken": false,
+        "stages": []
+      }
+    }
+  },
+  {
+    "why": "a value listed twice",
+    "document": "pipeline-web.json",
+    "set": { "/value": ["ResponseInterface", "ResponseInterface"] }
+  },
+  {
+    "why": "throws not a stage id",
+    "document": "pipeline-web.json",
+    "set": { "/throws": 4 }
+  },
+  {
+    "why": "another trace format",
+    "document": "trace-value.json",
+    "set": { "/format": "turnout.pipeline/1" }
+  },
+  {
+    "why": "an outcome not known",
+    "document": "trace-value.json",
+    "set": { "/outcome": "maybe" }
+  },
+  {
+    "why": "a run without its version",
+    "document": "trace-value.json",
+    "remove": ["/version"]
+  },
+  {
+    "why": "a time that is not a date-time",
+    "document": "trace-value.json",
+    "set": { "/at": "yesterday" }
+  },
+  {
+    "why": "a trace id not starting with its time",
+    "document": "trace-value.json",
+    "set": { "/id": "run-1" }
+  },
+  {
+    "why": "an event of an unknown kind",
+    "document": "trace-value.json",
+    "set": { "/events/0/event": "skipped" }
+  },
+  {
+    "why": "an event without its stage",
+    "document": "trace-value.json",
+    "remove": ["/events/0/stage"]
+  },
+  {
+    "why": "a summary without its type",
+    "document": "trace-thrown.json",
+    "remove": ["/result/type"]
+  },
+  {
+    "why": "a summary's error flag false",
+    "document": "trace-thrown.json",
+    "set": { "/result/error": false }
+  },
+  {
+    "why": "a negative time",
+    "document": "trace-thrown.json",
+    "set": { "/ms": -1 }
+  }
+]

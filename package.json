@@ -1,0 +1,28 @@
+{
+  "name": "@turnout/schemas",
+  "version": "0.1.0",
+  "description": "JSON Schemas of Turnout's documents: a pipeline (turnout.pipeline/1) and a run of it (turnout.trace/1), with their TypeScript types",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./pipeline.schema.json": "./pipeline.schema.json",
+    "./trace.schema.json": "./trace.schema.json",
+    "./types": {
+      "types": "./types/index.d.ts"
+    }
+  },
+  "files": [
+    "pipeline.schema.json",
+    "trace.schema.json",
+    "types/"
+  ],
+  "scripts": {
+    "types": "node scripts/types.mjs",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "json-schema-to-typescript": "^16.0.0"
+  }
+}

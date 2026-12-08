@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:turnout:pipeline:1",
+  "title": "PipelineDocument",
+  "description": "A pipeline (turnout.pipeline/1): its stages in order, with both tracks worked out, so a reader needs no reasoning about types.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "name",
+    "version",
+    "inputType",
+    "value",
+    "errors",
+    "throws",
+    "broken",
+    "stages"
+  ],
+  "properties": {
+    "format": {
+      "const": "turnout.pipeline/1",
+      "description": "What the document is."
+    },
+    "name": { "type": "string", "description": "The pipeline's name." },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$",
+      "description": "A hash of the rest of the document: the same for the same pipeline, another when anything in it changes."
+    },
+    "inputType": {
+      "$ref": "#/$defs/type",
+      "description": "The type it takes."
+    },
+    "value": {
+      "$ref": "#/$defs/types",
+      "description": "The types it gives on the value track."
+    },
+    "errors": {
+      "$ref": "#/$defs/types",
+      "description": "The domain errors that leave it (taken by none of its handlers)."
+    },
+    "throws": {
+      "oneOf": [{ "$ref": "#/$defs/stageId" }, { "type": "null" }],
+      "description": "The id of the handler taking BrokenPipe (an exception in any step), if any."
+    },
+    "broken": {
+      "type": "boolean",
+      "description": "Whether a BrokenPipe can leave it."
+    },
+    "stages": { "type": "array", "items": { "$ref": "#/$defs/stage" } }
+  },
+  "$defs": {
+    "type": {
+      "title": "TypeName",
+      "type": "string",
+      "minLength": 1,
+      "description": "A type as people read it: short class names (`User`, `list<User>`, `array{user: User}`)."
+    },
+    "types": {
+      "title": "TypeNames",
+      "type": "array",
+      "items": { "$ref": "#/$defs/type" },
+      "uniqueItems": true
+    },
+    "stageId": {
+      "title": "StageId",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[A-Za-z0-9%_~-]*\\.(0|[1-9][0-9]*))*$",
+      "description": "A stage's position: its index in the pipeline (`3`); inside what a stage holds, the holder's id, the held pipeline's key (`0`, a choice's index, a part's name, URL-encoded with its dots too) and the index there (`2.1.0`, `4.user.1`)."
+    },
+    "pipeline": {
+      "title": "Pipeline",
+      "description": "A pipeline a stage holds.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "inputType",
+        "value",
+        "errors",
+        "throws",
+        "broken",
+        "stages"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name; a part of `all` or `validateAll`: the part's name."
+        },
+        "inputType": { "$ref": "#/$defs/type" },
+        "value": { "$ref": "#/$defs/types" },
+        "errors": { "$ref": "#/$defs/types" },
+        "throws": {
+          "oneOf": [{ "$ref": "#/$defs/stageId" }, { "type": "null" }]
+        },
+        "broken": { "type": "boolean" },
+        "stages": { "type": "array", "items": { "$ref": "#/$defs/stage" } }
+      }
+    },
+    "stage": {
+      "title": "Stage",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "detail",
+        "inputType",
+        "value",
+        "errors",
+        "routes",
+        "breaks"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/stageId" },
+        "kind": {
+          "title": "StageKind",
+          "enum": [
+            "step",
+            "tee",
+            "handler",
+            "pipeline",
+            "choose",
+            "all",
+            "each",
+            "validateAll",
+            "validateEach"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "What people read: the name it was given, its class, a closure's types, a construct's name."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Its class, or a closure with its file and line."
+        },
+        "inputType": {
+          "$ref": "#/$defs/type",
+          "description": "The type it takes."
+        },
+        "value": {
+          "$ref": "#/$defs/types",
+          "description": "The types it gives on the value track."
+        },
+        "errors": {
+          "$ref": "#/$defs/types",
+          "description": "The domain errors it gives."
+        },
+        "routes": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [{ "$ref": "#/$defs/stageId" }, { "const": "out" }]
+          },
+          "description": "Each error it gives → the id of the handler after it that takes it, or `out`."
+        },
+        "breaks": {
+          "type": "boolean",
+          "description": "Whether an exception in it becomes a BrokenPipe."
+        },
+        "takes": {
+          "$ref": "#/$defs/types",
+          "description": "A handler: the errors it takes."
+        },
+        "pipeline": {
+          "$ref": "#/$defs/pipeline",
+          "description": "`pipeline`, `each`, `validateEach`, and a `tee` or `handler` given a pipeline: the pipeline it runs."
+        },
+        "choices": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pipeline" },
+          "description": "`choose`: the pipelines it tries, in order."
+        },
+        "parts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pipeline" },
+          "description": "`all`, `validateAll`: the pipelines it runs, each under its name."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "handler" } } },
+          "then": { "required": ["takes"] },
+          "else": { "not": { "required": ["takes"] } }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": { "enum": ["pipeline", "each", "validateEach"] }
+            }
+          },
+          "then": { "required": ["pipeline"] }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": { "enum": ["step", "choose", "all", "validateAll"] }
+            }
+          },
+          "then": { "not": { "required": ["pipeline"] } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "choose" } } },
+          "then": { "required": ["choices"] },
+          "else": { "not": { "required": ["choices"] } }
+        },
+        {
+          "if": {
+            "properties": { "kind": { "enum": ["all", "validateAll"] } }
+          },
+          "then": { "required": ["parts"] },
+          "else": { "not": { "required": ["parts"] } }
+        }
+      ]
+    }
+  }
+}

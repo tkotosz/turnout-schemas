@@ -1,0 +1,1084 @@
+{
+    "format": "turnout.pipeline/1",
+    "name": "Web",
+    "version": "5c6f94c01d60",
+    "inputType": "ServerRequestInterface",
+    "value": [
+        "ResponseInterface"
+    ],
+    "errors": [],
+    "throws": "4",
+    "broken": false,
+    "stages": [
+        {
+            "id": "0",
+            "kind": "step",
+            "title": "ReadRequest",
+            "detail": "Turnout\\Demo\\Web\\ReadRequest",
+            "inputType": "ServerRequestInterface",
+            "value": [
+                "Request"
+            ],
+            "errors": [
+                "Unreadable"
+            ],
+            "routes": {
+                "Unreadable": "3"
+            },
+            "breaks": true
+        },
+        {
+            "id": "1",
+            "kind": "pipeline",
+            "title": "Users",
+            "detail": "Users",
+            "inputType": "Request",
+            "value": [
+                "Response"
+            ],
+            "errors": [],
+            "routes": {},
+            "breaks": false,
+            "pipeline": {
+                "name": "Users",
+                "inputType": "Request",
+                "value": [
+                    "Response"
+                ],
+                "errors": [],
+                "throws": "1.0.2",
+                "broken": false,
+                "stages": [
+                    {
+                        "id": "1.0.0",
+                        "kind": "choose",
+                        "title": "choose",
+                        "detail": "choose",
+                        "inputType": "Request",
+                        "value": [
+                            "Response"
+                        ],
+                        "errors": [
+                            "NoneAccepted"
+                        ],
+                        "routes": {
+                            "NoneAccepted": "1.0.1"
+                        },
+                        "breaks": true,
+                        "choices": [
+                            {
+                                "name": "Create a user",
+                                "inputType": "Request",
+                                "value": [
+                                    "Response"
+                                ],
+                                "errors": [
+                                    "NotAccepted"
+                                ],
+                                "throws": null,
+                                "broken": true,
+                                "stages": [
+                                    {
+                                        "id": "1.0.0.0.0",
+                                        "kind": "step",
+                                        "title": "Route",
+                                        "detail": "Turnout\\Demo\\Users\\Route",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "Request"
+                                        ],
+                                        "errors": [
+                                            "NotAccepted"
+                                        ],
+                                        "routes": {
+                                            "NotAccepted": "out"
+                                        },
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.0.1",
+                                        "kind": "validateAll",
+                                        "title": "validate all",
+                                        "detail": "validate all",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "array{name: string, email: string, password: string, confirm: string, terms: bool}"
+                                        ],
+                                        "errors": [
+                                            "Invalid"
+                                        ],
+                                        "routes": {
+                                            "Invalid": "1.0.0.0.6"
+                                        },
+                                        "breaks": false,
+                                        "parts": [
+                                            {
+                                                "name": "name",
+                                                "inputType": "Request",
+                                                "value": [
+                                                    "string"
+                                                ],
+                                                "errors": [
+                                                    "Problem"
+                                                ],
+                                                "throws": null,
+                                                "broken": false,
+                                                "stages": [
+                                                    {
+                                                        "id": "1.0.0.0.1.name.0",
+                                                        "kind": "step",
+                                                        "title": "CheckName",
+                                                        "detail": "Turnout\\Demo\\Users\\CheckName",
+                                                        "inputType": "Request",
+                                                        "value": [
+                                                            "string"
+                                                        ],
+                                                        "errors": [
+                                                            "Problem"
+                                                        ],
+                                                        "routes": {
+                                                            "Problem": "out"
+                                                        },
+                                                        "breaks": false
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "name": "email",
+                                                "inputType": "Request",
+                                                "value": [
+                                                    "string"
+                                                ],
+                                                "errors": [
+                                                    "Problem"
+                                                ],
+                                                "throws": null,
+                                                "broken": false,
+                                                "stages": [
+                                                    {
+                                                        "id": "1.0.0.0.1.email.0",
+                                                        "kind": "step",
+                                                        "title": "CheckEmail",
+                                                        "detail": "Turnout\\Demo\\Users\\CheckEmail",
+                                                        "inputType": "Request",
+                                                        "value": [
+                                                            "string"
+                                                        ],
+                                                        "errors": [
+                                                            "Problem"
+                                                        ],
+                                                        "routes": {
+                                                            "Problem": "out"
+                                                        },
+                                                        "breaks": false
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "name": "password",
+                                                "inputType": "Request",
+                                                "value": [
+                                                    "string"
+                                                ],
+                                                "errors": [
+                                                    "Problem"
+                                                ],
+                                                "throws": null,
+                                                "broken": false,
+                                                "stages": [
+                                                    {
+                                                        "id": "1.0.0.0.1.password.0",
+                                                        "kind": "step",
+                                                        "title": "CheckPassword",
+                                                        "detail": "Turnout\\Demo\\Users\\CheckPassword",
+                                                        "inputType": "Request",
+                                                        "value": [
+                                                            "string"
+                                                        ],
+                                                        "errors": [
+                                                            "Problem"
+                                                        ],
+                                                        "routes": {
+                                                            "Problem": "out"
+                                                        },
+                                                        "breaks": false
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "name": "confirm",
+                                                "inputType": "Request",
+                                                "value": [
+                                                    "string"
+                                                ],
+                                                "errors": [
+                                                    "Problem"
+                                                ],
+                                                "throws": null,
+                                                "broken": false,
+                                                "stages": [
+                                                    {
+                                                        "id": "1.0.0.0.1.confirm.0",
+                                                        "kind": "step",
+                                                        "title": "CheckConfirmation",
+                                                        "detail": "Turnout\\Demo\\Users\\CheckConfirmation",
+                                                        "inputType": "Request",
+                                                        "value": [
+                                                            "string"
+                                                        ],
+                                                        "errors": [
+                                                            "Problem"
+                                                        ],
+                                                        "routes": {
+                                                            "Problem": "out"
+                                                        },
+                                                        "breaks": false
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "name": "terms",
+                                                "inputType": "Request",
+                                                "value": [
+                                                    "bool"
+                                                ],
+                                                "errors": [
+                                                    "Problem"
+                                                ],
+                                                "throws": null,
+                                                "broken": false,
+                                                "stages": [
+                                                    {
+                                                        "id": "1.0.0.0.1.terms.0",
+                                                        "kind": "step",
+                                                        "title": "CheckTerms",
+                                                        "detail": "Turnout\\Demo\\Users\\CheckTerms",
+                                                        "inputType": "Request",
+                                                        "value": [
+                                                            "bool"
+                                                        ],
+                                                        "errors": [
+                                                            "Problem"
+                                                        ],
+                                                        "routes": {
+                                                            "Problem": "out"
+                                                        },
+                                                        "breaks": false
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "id": "1.0.0.0.2",
+                                        "kind": "step",
+                                        "title": "Make the user",
+                                        "detail": "closure at App.php:38",
+                                        "inputType": "array",
+                                        "value": [
+                                            "User"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.0.3",
+                                        "kind": "step",
+                                        "title": "SaveUser",
+                                        "detail": "Turnout\\Demo\\Users\\SaveUser",
+                                        "inputType": "User",
+                                        "value": [
+                                            "User"
+                                        ],
+                                        "errors": [
+                                            "UserAlreadyExists"
+                                        ],
+                                        "routes": {
+                                            "UserAlreadyExists": "1.0.0.0.5"
+                                        },
+                                        "breaks": true
+                                    },
+                                    {
+                                        "id": "1.0.0.0.4",
+                                        "kind": "step",
+                                        "title": "Created",
+                                        "detail": "Turnout\\Demo\\Users\\Created",
+                                        "inputType": "User",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.0.5",
+                                        "kind": "handler",
+                                        "title": "Answer a conflict",
+                                        "detail": "Answer a conflict",
+                                        "inputType": "UserAlreadyExists",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false,
+                                        "pipeline": {
+                                            "name": "Answer a conflict",
+                                            "inputType": "UserAlreadyExists",
+                                            "value": [
+                                                "Response"
+                                            ],
+                                            "errors": [],
+                                            "throws": null,
+                                            "broken": false,
+                                            "stages": [
+                                                {
+                                                    "id": "1.0.0.0.5.0.0",
+                                                    "kind": "tee",
+                                                    "title": "LogConflict",
+                                                    "detail": "Turnout\\Demo\\Users\\LogConflict",
+                                                    "inputType": "UserAlreadyExists",
+                                                    "value": [
+                                                        "UserAlreadyExists"
+                                                    ],
+                                                    "errors": [
+                                                        "LogUnavailable"
+                                                    ],
+                                                    "routes": {
+                                                        "LogUnavailable": "1.0.0.0.5.0.2"
+                                                    },
+                                                    "breaks": false
+                                                },
+                                                {
+                                                    "id": "1.0.0.0.5.0.1",
+                                                    "kind": "step",
+                                                    "title": "Conflict",
+                                                    "detail": "Turnout\\Demo\\Users\\Conflict",
+                                                    "inputType": "UserAlreadyExists",
+                                                    "value": [
+                                                        "Response"
+                                                    ],
+                                                    "errors": [],
+                                                    "routes": {},
+                                                    "breaks": false
+                                                },
+                                                {
+                                                    "id": "1.0.0.0.5.0.2",
+                                                    "kind": "handler",
+                                                    "title": "AnswerWithoutLog",
+                                                    "detail": "Turnout\\Demo\\Users\\AnswerWithoutLog",
+                                                    "inputType": "LogUnavailable",
+                                                    "value": [
+                                                        "Response"
+                                                    ],
+                                                    "errors": [],
+                                                    "routes": {},
+                                                    "breaks": false,
+                                                    "takes": [
+                                                        "LogUnavailable"
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        "takes": [
+                                            "UserAlreadyExists"
+                                        ]
+                                    },
+                                    {
+                                        "id": "1.0.0.0.6",
+                                        "kind": "handler",
+                                        "title": "ReportInvalid",
+                                        "detail": "Turnout\\Demo\\Users\\ReportInvalid",
+                                        "inputType": "Invalid<Problem>",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false,
+                                        "takes": [
+                                            "Invalid"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "Import users",
+                                "inputType": "Request",
+                                "value": [
+                                    "Response"
+                                ],
+                                "errors": [
+                                    "NotAccepted"
+                                ],
+                                "throws": null,
+                                "broken": true,
+                                "stages": [
+                                    {
+                                        "id": "1.0.0.1.0",
+                                        "kind": "step",
+                                        "title": "Route",
+                                        "detail": "Turnout\\Demo\\Users\\Route",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "Request"
+                                        ],
+                                        "errors": [
+                                            "NotAccepted"
+                                        ],
+                                        "routes": {
+                                            "NotAccepted": "out"
+                                        },
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.1.1",
+                                        "kind": "step",
+                                        "title": "ReadRows",
+                                        "detail": "Turnout\\Demo\\Users\\ReadRows",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "list<Row>"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.1.2",
+                                        "kind": "validateEach",
+                                        "title": "validate each Check a row",
+                                        "detail": "validate each",
+                                        "inputType": "iterable<Row>",
+                                        "value": [
+                                            "list<User>"
+                                        ],
+                                        "errors": [
+                                            "Invalid"
+                                        ],
+                                        "routes": {
+                                            "Invalid": "1.0.0.1.6"
+                                        },
+                                        "breaks": false,
+                                        "pipeline": {
+                                            "name": "Check a row",
+                                            "inputType": "Row",
+                                            "value": [
+                                                "User"
+                                            ],
+                                            "errors": [
+                                                "InvalidField"
+                                            ],
+                                            "throws": null,
+                                            "broken": false,
+                                            "stages": [
+                                                {
+                                                    "id": "1.0.0.1.2.0.0",
+                                                    "kind": "step",
+                                                    "title": "CheckRow",
+                                                    "detail": "Turnout\\Demo\\Users\\CheckRow",
+                                                    "inputType": "Row",
+                                                    "value": [
+                                                        "User"
+                                                    ],
+                                                    "errors": [
+                                                        "InvalidField"
+                                                    ],
+                                                    "routes": {
+                                                        "InvalidField": "out"
+                                                    },
+                                                    "breaks": false
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "id": "1.0.0.1.3",
+                                        "kind": "each",
+                                        "title": "each Save a user",
+                                        "detail": "each",
+                                        "inputType": "iterable<User>",
+                                        "value": [
+                                            "list<User>"
+                                        ],
+                                        "errors": [
+                                            "UserAlreadyExists"
+                                        ],
+                                        "routes": {
+                                            "UserAlreadyExists": "1.0.0.1.5"
+                                        },
+                                        "breaks": true,
+                                        "pipeline": {
+                                            "name": "Save a user",
+                                            "inputType": "User",
+                                            "value": [
+                                                "User"
+                                            ],
+                                            "errors": [
+                                                "UserAlreadyExists"
+                                            ],
+                                            "throws": null,
+                                            "broken": true,
+                                            "stages": [
+                                                {
+                                                    "id": "1.0.0.1.3.0.0",
+                                                    "kind": "step",
+                                                    "title": "SaveUser",
+                                                    "detail": "Turnout\\Demo\\Users\\SaveUser",
+                                                    "inputType": "User",
+                                                    "value": [
+                                                        "User"
+                                                    ],
+                                                    "errors": [
+                                                        "UserAlreadyExists"
+                                                    ],
+                                                    "routes": {
+                                                        "UserAlreadyExists": "out"
+                                                    },
+                                                    "breaks": true
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "id": "1.0.0.1.4",
+                                        "kind": "step",
+                                        "title": "Imported",
+                                        "detail": "Turnout\\Demo\\Users\\Imported",
+                                        "inputType": "list<User>",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.1.5",
+                                        "kind": "handler",
+                                        "title": "Answer a conflict",
+                                        "detail": "Answer a conflict",
+                                        "inputType": "UserAlreadyExists",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false,
+                                        "pipeline": {
+                                            "name": "Answer a conflict",
+                                            "inputType": "UserAlreadyExists",
+                                            "value": [
+                                                "Response"
+                                            ],
+                                            "errors": [],
+                                            "throws": null,
+                                            "broken": false,
+                                            "stages": [
+                                                {
+                                                    "id": "1.0.0.1.5.0.0",
+                                                    "kind": "tee",
+                                                    "title": "LogConflict",
+                                                    "detail": "Turnout\\Demo\\Users\\LogConflict",
+                                                    "inputType": "UserAlreadyExists",
+                                                    "value": [
+                                                        "UserAlreadyExists"
+                                                    ],
+                                                    "errors": [
+                                                        "LogUnavailable"
+                                                    ],
+                                                    "routes": {
+                                                        "LogUnavailable": "1.0.0.1.5.0.2"
+                                                    },
+                                                    "breaks": false
+                                                },
+                                                {
+                                                    "id": "1.0.0.1.5.0.1",
+                                                    "kind": "step",
+                                                    "title": "Conflict",
+                                                    "detail": "Turnout\\Demo\\Users\\Conflict",
+                                                    "inputType": "UserAlreadyExists",
+                                                    "value": [
+                                                        "Response"
+                                                    ],
+                                                    "errors": [],
+                                                    "routes": {},
+                                                    "breaks": false
+                                                },
+                                                {
+                                                    "id": "1.0.0.1.5.0.2",
+                                                    "kind": "handler",
+                                                    "title": "AnswerWithoutLog",
+                                                    "detail": "Turnout\\Demo\\Users\\AnswerWithoutLog",
+                                                    "inputType": "LogUnavailable",
+                                                    "value": [
+                                                        "Response"
+                                                    ],
+                                                    "errors": [],
+                                                    "routes": {},
+                                                    "breaks": false,
+                                                    "takes": [
+                                                        "LogUnavailable"
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        "takes": [
+                                            "UserAlreadyExists"
+                                        ]
+                                    },
+                                    {
+                                        "id": "1.0.0.1.6",
+                                        "kind": "handler",
+                                        "title": "ReportInvalidRows",
+                                        "detail": "Turnout\\Demo\\Users\\ReportInvalidRows",
+                                        "inputType": "Invalid<InvalidField>",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false,
+                                        "takes": [
+                                            "Invalid"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "List users",
+                                "inputType": "Request",
+                                "value": [
+                                    "Response"
+                                ],
+                                "errors": [
+                                    "NotAccepted"
+                                ],
+                                "throws": null,
+                                "broken": true,
+                                "stages": [
+                                    {
+                                        "id": "1.0.0.2.0",
+                                        "kind": "step",
+                                        "title": "Route",
+                                        "detail": "Turnout\\Demo\\Users\\Route",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "Request"
+                                        ],
+                                        "errors": [
+                                            "NotAccepted"
+                                        ],
+                                        "routes": {
+                                            "NotAccepted": "out"
+                                        },
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.2.1",
+                                        "kind": "pipeline",
+                                        "title": "Describe every user",
+                                        "detail": "Describe every user",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "list<string>"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": true,
+                                        "pipeline": {
+                                            "name": "Describe every user",
+                                            "inputType": "Request",
+                                            "value": [
+                                                "list<string>"
+                                            ],
+                                            "errors": [],
+                                            "throws": null,
+                                            "broken": true,
+                                            "stages": [
+                                                {
+                                                    "id": "1.0.0.2.1.0.0",
+                                                    "kind": "step",
+                                                    "title": "ListUsers",
+                                                    "detail": "Turnout\\Demo\\Users\\ListUsers",
+                                                    "inputType": "Request",
+                                                    "value": [
+                                                        "list<User>"
+                                                    ],
+                                                    "errors": [],
+                                                    "routes": {},
+                                                    "breaks": true
+                                                },
+                                                {
+                                                    "id": "1.0.0.2.1.0.1",
+                                                    "kind": "each",
+                                                    "title": "each Describe a user",
+                                                    "detail": "each",
+                                                    "inputType": "iterable<User>",
+                                                    "value": [
+                                                        "list<string>"
+                                                    ],
+                                                    "errors": [],
+                                                    "routes": {},
+                                                    "breaks": false,
+                                                    "pipeline": {
+                                                        "name": "Describe a user",
+                                                        "inputType": "User",
+                                                        "value": [
+                                                            "string"
+                                                        ],
+                                                        "errors": [],
+                                                        "throws": null,
+                                                        "broken": false,
+                                                        "stages": [
+                                                            {
+                                                                "id": "1.0.0.2.1.0.1.0.0",
+                                                                "kind": "step",
+                                                                "title": "Describe",
+                                                                "detail": "Turnout\\Demo\\Users\\Describe",
+                                                                "inputType": "User",
+                                                                "value": [
+                                                                    "string"
+                                                                ],
+                                                                "errors": [],
+                                                                "routes": {},
+                                                                "breaks": false
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "id": "1.0.0.2.2",
+                                        "kind": "tee",
+                                        "title": "Audit",
+                                        "detail": "Turnout\\Demo\\Users\\Audit",
+                                        "inputType": "list<string>",
+                                        "value": [
+                                            "list<string>"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": true
+                                    },
+                                    {
+                                        "id": "1.0.0.2.3",
+                                        "kind": "step",
+                                        "title": "Listed",
+                                        "detail": "Turnout\\Demo\\Users\\Listed",
+                                        "inputType": "list<string>",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "Get a user",
+                                "inputType": "Request",
+                                "value": [
+                                    "Response"
+                                ],
+                                "errors": [
+                                    "NotAccepted"
+                                ],
+                                "throws": null,
+                                "broken": true,
+                                "stages": [
+                                    {
+                                        "id": "1.0.0.3.0",
+                                        "kind": "step",
+                                        "title": "Route",
+                                        "detail": "Turnout\\Demo\\Users\\Route",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "Request"
+                                        ],
+                                        "errors": [
+                                            "NotAccepted"
+                                        ],
+                                        "routes": {
+                                            "NotAccepted": "out"
+                                        },
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.3.1",
+                                        "kind": "step",
+                                        "title": "FindUser",
+                                        "detail": "Turnout\\Demo\\Users\\FindUser",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "User"
+                                        ],
+                                        "errors": [
+                                            "UserNotFound"
+                                        ],
+                                        "routes": {
+                                            "UserNotFound": "1.0.0.3.3"
+                                        },
+                                        "breaks": true
+                                    },
+                                    {
+                                        "id": "1.0.0.3.2",
+                                        "kind": "step",
+                                        "title": "Found",
+                                        "detail": "Turnout\\Demo\\Users\\Found",
+                                        "inputType": "User",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.3.3",
+                                        "kind": "handler",
+                                        "title": "UserNotFound → Response",
+                                        "detail": "closure at App.php:51",
+                                        "inputType": "UserNotFound",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false,
+                                        "takes": [
+                                            "UserNotFound"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "Compare two users",
+                                "inputType": "Request",
+                                "value": [
+                                    "Response"
+                                ],
+                                "errors": [
+                                    "NotAccepted"
+                                ],
+                                "throws": null,
+                                "broken": true,
+                                "stages": [
+                                    {
+                                        "id": "1.0.0.4.0",
+                                        "kind": "step",
+                                        "title": "Route",
+                                        "detail": "Turnout\\Demo\\Users\\Route",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "Request"
+                                        ],
+                                        "errors": [
+                                            "NotAccepted"
+                                        ],
+                                        "routes": {
+                                            "NotAccepted": "out"
+                                        },
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.4.1",
+                                        "kind": "all",
+                                        "title": "all",
+                                        "detail": "all",
+                                        "inputType": "Request",
+                                        "value": [
+                                            "array{first: User, second: User}"
+                                        ],
+                                        "errors": [
+                                            "UserNotFound"
+                                        ],
+                                        "routes": {
+                                            "UserNotFound": "1.0.0.4.3"
+                                        },
+                                        "breaks": true,
+                                        "parts": [
+                                            {
+                                                "name": "first",
+                                                "inputType": "Request",
+                                                "value": [
+                                                    "User"
+                                                ],
+                                                "errors": [
+                                                    "UserNotFound"
+                                                ],
+                                                "throws": null,
+                                                "broken": true,
+                                                "stages": [
+                                                    {
+                                                        "id": "1.0.0.4.1.first.0",
+                                                        "kind": "step",
+                                                        "title": "FindCompared",
+                                                        "detail": "Turnout\\Demo\\Users\\FindCompared",
+                                                        "inputType": "Request",
+                                                        "value": [
+                                                            "User"
+                                                        ],
+                                                        "errors": [
+                                                            "UserNotFound"
+                                                        ],
+                                                        "routes": {
+                                                            "UserNotFound": "out"
+                                                        },
+                                                        "breaks": true
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "name": "second",
+                                                "inputType": "Request",
+                                                "value": [
+                                                    "User"
+                                                ],
+                                                "errors": [
+                                                    "UserNotFound"
+                                                ],
+                                                "throws": null,
+                                                "broken": true,
+                                                "stages": [
+                                                    {
+                                                        "id": "1.0.0.4.1.second.0",
+                                                        "kind": "step",
+                                                        "title": "FindCompared",
+                                                        "detail": "Turnout\\Demo\\Users\\FindCompared",
+                                                        "inputType": "Request",
+                                                        "value": [
+                                                            "User"
+                                                        ],
+                                                        "errors": [
+                                                            "UserNotFound"
+                                                        ],
+                                                        "routes": {
+                                                            "UserNotFound": "out"
+                                                        },
+                                                        "breaks": true
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "id": "1.0.0.4.2",
+                                        "kind": "step",
+                                        "title": "Compare",
+                                        "detail": "Turnout\\Demo\\Users\\Compare",
+                                        "inputType": "array{first: User, second: User}",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false
+                                    },
+                                    {
+                                        "id": "1.0.0.4.3",
+                                        "kind": "handler",
+                                        "title": "UserNotFound → Response",
+                                        "detail": "closure at App.php:83",
+                                        "inputType": "UserNotFound",
+                                        "value": [
+                                            "Response"
+                                        ],
+                                        "errors": [],
+                                        "routes": {},
+                                        "breaks": false,
+                                        "takes": [
+                                            "UserNotFound"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": "1.0.1",
+                        "kind": "handler",
+                        "title": "No such page",
+                        "detail": "closure at App.php:91",
+                        "inputType": "NoneAccepted",
+                        "value": [
+                            "Response"
+                        ],
+                        "errors": [],
+                        "routes": {},
+                        "breaks": false,
+                        "takes": [
+                            "NoneAccepted"
+                        ]
+                    },
+                    {
+                        "id": "1.0.2",
+                        "kind": "handler",
+                        "title": "Something broke",
+                        "detail": "closure at App.php:94",
+                        "inputType": "BrokenPipe",
+                        "value": [
+                            "Response"
+                        ],
+                        "errors": [],
+                        "routes": {},
+                        "breaks": false,
+                        "takes": [
+                            "BrokenPipe"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "2",
+            "kind": "step",
+            "title": "WriteResponse",
+            "detail": "Turnout\\Demo\\Web\\WriteResponse",
+            "inputType": "Response",
+            "value": [
+                "ResponseInterface"
+            ],
+            "errors": [],
+            "routes": {},
+            "breaks": true
+        },
+        {
+            "id": "3",
+            "kind": "handler",
+            "title": "Answer unreadable",
+            "detail": "closure at Web.php:30",
+            "inputType": "Unreadable",
+            "value": [
+                "ResponseInterface"
+            ],
+            "errors": [],
+            "routes": {},
+            "breaks": true,
+            "takes": [
+                "Unreadable"
+            ]
+        },
+        {
+            "id": "4",
+            "kind": "handler",
+            "title": "ServerError",
+            "detail": "Turnout\\Http\\ServerError",
+            "inputType": "BrokenPipe",
+            "value": [
+                "ResponseInterface"
+            ],
+            "errors": [],
+            "routes": {},
+            "breaks": false,
+            "takes": [
+                "BrokenPipe"
+            ]
+        }
+    ]
+}

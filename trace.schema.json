@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:turnout:trace:1",
+  "title": "TraceDocument",
+  "description": "One run of a pipeline (turnout.trace/1): every stage it went through, named by the stage's id in the pipeline's document, on the version it ran on.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "pipeline",
+    "version",
+    "label",
+    "at",
+    "ms",
+    "outcome",
+    "failed",
+    "input",
+    "result",
+    "events"
+  ],
+  "properties": {
+    "format": {
+      "const": "turnout.trace/1",
+      "description": "What the document is."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}-[0-9]{6}-[0-9]{6}-[0-9a-f]{4}$",
+      "description": "The time it was recorded (`20261208-151346-526179`) and a few random characters: sorting by id sorts by time."
+    },
+    "pipeline": {
+      "type": "string",
+      "description": "The name of the pipeline it ran."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$",
+      "description": "The version of the pipeline's document it ran on."
+    },
+    "label": {
+      "type": ["string", "null"],
+      "description": "What people read for the run (`POST /users`), as the application chose it."
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was recorded."
+    },
+    "ms": {
+      "type": "number",
+      "minimum": 0,
+      "description": "How long it took, in milliseconds."
+    },
+    "outcome": {
+      "title": "Outcome",
+      "enum": ["value", "error", "thrown"],
+      "description": "It ended with a value, with a domain error, or an exception left it."
+    },
+    "failed": {
+      "type": "boolean",
+      "description": "Something broke (a step threw), or it did not end with a value. A domain error handled on the way is not a failure."
+    },
+    "input": {
+      "$ref": "#/$defs/summary",
+      "description": "What it took."
+    },
+    "result": {
+      "$ref": "#/$defs/summary",
+      "description": "What it ended with: a value, a domain error, or the exception."
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "summary": {
+      "title": "Summary",
+      "description": "What a trace keeps of a value: its type, whether it is a domain error or a BrokenPipe, and only when values are kept, a short text and the value itself.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "A class's short name, `list(3)`, `string`; a BrokenPipe: `BrokenPipe: ` and its exception's class."
+        },
+        "error": {
+          "const": true,
+          "description": "It is a domain error."
+        },
+        "broken": {
+          "const": true,
+          "description": "It is a BrokenPipe (an exception in a step)."
+        },
+        "text": {
+          "type": "string",
+          "description": "The value, short, as people read it (values kept only)."
+        },
+        "full": {
+          "description": "The value as data, cut to a depth, a number of items and a length (values kept only): an object as `{\"@\": its class, field: …}`.",
+          "type": ["string", "number", "boolean", "null", "array", "object"]
+        }
+      }
+    },
+    "event": {
+      "title": "Event",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "event", "value", "ms"],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[A-Za-z0-9%_~-]*\\.(0|[1-9][0-9]*))*$",
+          "description": "The stage's id in the pipeline's document."
+        },
+        "event": {
+          "title": "EventKind",
+          "enum": ["in", "out", "failed"],
+          "description": "The stage took a value, gave one, or threw."
+        },
+        "value": {
+          "$ref": "#/$defs/summary",
+          "description": "What it took or gave; the exception, when it threw."
+        },
+        "ms": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The time since the run started, in milliseconds."
+        }
+      }
+    }
+  }
+}

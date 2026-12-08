@@ -1,0 +1,243 @@
+{
+  "format": "turnout.trace/1",
+  "id": "20261208-151346-543300-4924",
+  "pipeline": "Users",
+  "version": "e9ddf7b1655d",
+  "label": "GET /users/bob",
+  "at": "2026-12-08T15:13:46+00:00",
+  "ms": 0.088,
+  "outcome": "value",
+  "failed": false,
+  "input": {
+    "type": "Request",
+    "text": "Request(method: \"GET\", path: \"/users/bob\", body: list(0), …)",
+    "full": {
+      "@": "Request",
+      "method": "GET",
+      "path": "/users/bob",
+      "body": [],
+      "rows": []
+    }
+  },
+  "result": {
+    "type": "Response",
+    "text": "Response(status: 404, body: \"no user bob\")",
+    "full": {
+      "@": "Response",
+      "status": 404,
+      "body": "no user bob"
+    }
+  },
+  "events": [
+    {
+      "stage": "0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"GET\", path: \"/users/bob\", body: list(0), …)",
+        "full": {
+          "@": "Request",
+          "method": "GET",
+          "path": "/users/bob",
+          "body": [],
+          "rows": []
+        }
+      },
+      "ms": 0.013
+    },
+    {
+      "stage": "0.0.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"GET\", path: \"/users/bob\", body: list(0), …)",
+        "full": {
+          "@": "Request",
+          "method": "GET",
+          "path": "/users/bob",
+          "body": [],
+          "rows": []
+        }
+      },
+      "ms": 0.02
+    },
+    {
+      "stage": "0.0.0",
+      "event": "out",
+      "value": {
+        "type": "NotAccepted",
+        "error": true,
+        "text": "NotAccepted(reason: \"not POST /users\")",
+        "full": {
+          "@": "NotAccepted",
+          "reason": "not POST /users"
+        }
+      },
+      "ms": 0.026
+    },
+    {
+      "stage": "0.1.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"GET\", path: \"/users/bob\", body: list(0), …)",
+        "full": {
+          "@": "Request",
+          "method": "GET",
+          "path": "/users/bob",
+          "body": [],
+          "rows": []
+        }
+      },
+      "ms": 0.034
+    },
+    {
+      "stage": "0.1.0",
+      "event": "out",
+      "value": {
+        "type": "NotAccepted",
+        "error": true,
+        "text": "NotAccepted(reason: \"not POST /users/import\")",
+        "full": {
+          "@": "NotAccepted",
+          "reason": "not POST /users/import"
+        }
+      },
+      "ms": 0.038
+    },
+    {
+      "stage": "0.2.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"GET\", path: \"/users/bob\", body: list(0), …)",
+        "full": {
+          "@": "Request",
+          "method": "GET",
+          "path": "/users/bob",
+          "body": [],
+          "rows": []
+        }
+      },
+      "ms": 0.044
+    },
+    {
+      "stage": "0.2.0",
+      "event": "out",
+      "value": {
+        "type": "NotAccepted",
+        "error": true,
+        "text": "NotAccepted(reason: \"not GET /users\")",
+        "full": {
+          "@": "NotAccepted",
+          "reason": "not GET /users"
+        }
+      },
+      "ms": 0.048
+    },
+    {
+      "stage": "0.3.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"GET\", path: \"/users/bob\", body: list(0), …)",
+        "full": {
+          "@": "Request",
+          "method": "GET",
+          "path": "/users/bob",
+          "body": [],
+          "rows": []
+        }
+      },
+      "ms": 0.053
+    },
+    {
+      "stage": "0.3.0",
+      "event": "out",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"GET\", path: \"/users/bob\", body: list(0), …)",
+        "full": {
+          "@": "Request",
+          "method": "GET",
+          "path": "/users/bob",
+          "body": [],
+          "rows": []
+        }
+      },
+      "ms": 0.058
+    },
+    {
+      "stage": "0.3.1",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"GET\", path: \"/users/bob\", body: list(0), …)",
+        "full": {
+          "@": "Request",
+          "method": "GET",
+          "path": "/users/bob",
+          "body": [],
+          "rows": []
+        }
+      },
+      "ms": 0.063
+    },
+    {
+      "stage": "0.3.1",
+      "event": "out",
+      "value": {
+        "type": "UserNotFound",
+        "error": true,
+        "text": "UserNotFound(name: \"bob\")",
+        "full": {
+          "@": "UserNotFound",
+          "name": "bob"
+        }
+      },
+      "ms": 0.068
+    },
+    {
+      "stage": "0.3.3",
+      "event": "in",
+      "value": {
+        "type": "UserNotFound",
+        "error": true,
+        "text": "UserNotFound(name: \"bob\")",
+        "full": {
+          "@": "UserNotFound",
+          "name": "bob"
+        }
+      },
+      "ms": 0.072
+    },
+    {
+      "stage": "0.3.3",
+      "event": "out",
+      "value": {
+        "type": "Response",
+        "text": "Response(status: 404, body: \"no user bob\")",
+        "full": {
+          "@": "Response",
+          "status": 404,
+          "body": "no user bob"
+        }
+      },
+      "ms": 0.076
+    },
+    {
+      "stage": "0",
+      "event": "out",
+      "value": {
+        "type": "Response",
+        "text": "Response(status: 404, body: \"no user bob\")",
+        "full": {
+          "@": "Response",
+          "status": 404,
+          "body": "no user bob"
+        }
+      },
+      "ms": 0.079
+    }
+  ]
+}

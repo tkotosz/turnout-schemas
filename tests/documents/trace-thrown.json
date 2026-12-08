@@ -1,0 +1,35 @@
+{
+    "format": "turnout.trace/1",
+    "id": "20261208-151459-774148-4ad9",
+    "pipeline": "Wrong claim",
+    "version": "cb90819236eb",
+    "label": null,
+    "at": "2026-12-08T15:14:59+00:00",
+    "ms": 0.419,
+    "outcome": "thrown",
+    "failed": true,
+    "input": {
+        "type": "string"
+    },
+    "result": {
+        "type": "LogicException"
+    },
+    "events": [
+        {
+            "stage": "0",
+            "event": "in",
+            "value": {
+                "type": "string"
+            },
+            "ms": 0.321
+        },
+        {
+            "stage": "0",
+            "event": "failed",
+            "value": {
+                "type": "LogicException"
+            },
+            "ms": 0.365
+        }
+    ]
+}

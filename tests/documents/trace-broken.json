@@ -1,0 +1,414 @@
+{
+  "format": "turnout.trace/1",
+  "id": "20261208-151346-551956-336e",
+  "pipeline": "Users",
+  "version": "e9ddf7b1655d",
+  "label": "POST /users (store down)",
+  "at": "2026-12-08T15:13:46+00:00",
+  "ms": 0.143,
+  "outcome": "value",
+  "failed": true,
+  "input": {
+    "type": "Request",
+    "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+    "full": {
+      "@": "Request",
+      "method": "POST",
+      "path": "/users",
+      "body": {
+        "name": "linus",
+        "email": "linus@example.com",
+        "password": "correct horse",
+        "confirm": "correct horse",
+        "terms": "yes"
+      },
+      "rows": []
+    }
+  },
+  "result": {
+    "type": "Response",
+    "text": "Response(status: 500, body: \"something broke\")",
+    "full": {
+      "@": "Response",
+      "status": 500,
+      "body": "something broke"
+    }
+  },
+  "events": [
+    {
+      "stage": "0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.021
+    },
+    {
+      "stage": "0.0.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.029
+    },
+    {
+      "stage": "0.0.0",
+      "event": "out",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.036
+    },
+    {
+      "stage": "0.0.1",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.045
+    },
+    {
+      "stage": "0.0.1.name.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.052
+    },
+    {
+      "stage": "0.0.1.name.0",
+      "event": "out",
+      "value": {
+        "type": "string",
+        "text": "\"linus\"",
+        "full": "linus"
+      },
+      "ms": 0.055
+    },
+    {
+      "stage": "0.0.1.email.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.061
+    },
+    {
+      "stage": "0.0.1.email.0",
+      "event": "out",
+      "value": {
+        "type": "string",
+        "text": "\"linus@example.com\"",
+        "full": "linus@example.com"
+      },
+      "ms": 0.063
+    },
+    {
+      "stage": "0.0.1.password.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.069
+    },
+    {
+      "stage": "0.0.1.password.0",
+      "event": "out",
+      "value": {
+        "type": "string",
+        "text": "\"correct horse\"",
+        "full": "correct horse"
+      },
+      "ms": 0.072
+    },
+    {
+      "stage": "0.0.1.confirm.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.077
+    },
+    {
+      "stage": "0.0.1.confirm.0",
+      "event": "out",
+      "value": {
+        "type": "string",
+        "text": "\"correct horse\"",
+        "full": "correct horse"
+      },
+      "ms": 0.079
+    },
+    {
+      "stage": "0.0.1.terms.0",
+      "event": "in",
+      "value": {
+        "type": "Request",
+        "text": "Request(method: \"POST\", path: \"/users\", body: array(5), …)",
+        "full": {
+          "@": "Request",
+          "method": "POST",
+          "path": "/users",
+          "body": {
+            "name": "linus",
+            "email": "linus@example.com",
+            "password": "correct horse",
+            "confirm": "correct horse",
+            "terms": "yes"
+          },
+          "rows": []
+        }
+      },
+      "ms": 0.084
+    },
+    {
+      "stage": "0.0.1.terms.0",
+      "event": "out",
+      "value": {
+        "type": "bool",
+        "text": "true",
+        "full": true
+      },
+      "ms": 0.086
+    },
+    {
+      "stage": "0.0.1",
+      "event": "out",
+      "value": {
+        "type": "array(5)",
+        "text": "array(5)",
+        "full": {
+          "name": "linus",
+          "email": "linus@example.com",
+          "password": "correct horse",
+          "confirm": "correct horse",
+          "terms": true
+        }
+      },
+      "ms": 0.089
+    },
+    {
+      "stage": "0.0.2",
+      "event": "in",
+      "value": {
+        "type": "array(5)",
+        "text": "array(5)",
+        "full": {
+          "name": "linus",
+          "email": "linus@example.com",
+          "password": "correct horse",
+          "confirm": "correct horse",
+          "terms": true
+        }
+      },
+      "ms": 0.093
+    },
+    {
+      "stage": "0.0.2",
+      "event": "out",
+      "value": {
+        "type": "User",
+        "text": "User(name: \"linus\", email: \"linus@example.com\")",
+        "full": {
+          "@": "User",
+          "name": "linus",
+          "email": "linus@example.com"
+        }
+      },
+      "ms": 0.098
+    },
+    {
+      "stage": "0.0.3",
+      "event": "in",
+      "value": {
+        "type": "User",
+        "text": "User(name: \"linus\", email: \"linus@example.com\")",
+        "full": {
+          "@": "User",
+          "name": "linus",
+          "email": "linus@example.com"
+        }
+      },
+      "ms": 0.102
+    },
+    {
+      "stage": "0.0.3",
+      "event": "failed",
+      "value": {
+        "type": "RuntimeException",
+        "text": "the user store is down",
+        "full": {
+          "@": "RuntimeException",
+          "message": "the user store is down"
+        }
+      },
+      "ms": 0.112
+    },
+    {
+      "stage": "0",
+      "event": "out",
+      "value": {
+        "type": "BrokenPipe: RuntimeException",
+        "error": true,
+        "broken": true,
+        "text": "the user store is down",
+        "full": {
+          "@": "BrokenPipe",
+          "exception": {
+            "@": "RuntimeException",
+            "message": "the user store is down"
+          },
+          "step": "Turnout\\Demo\\Users\\SaveUser",
+          "name": null
+        }
+      },
+      "ms": 0.12
+    },
+    {
+      "stage": "2",
+      "event": "in",
+      "value": {
+        "type": "BrokenPipe: RuntimeException",
+        "error": true,
+        "broken": true,
+        "text": "the user store is down",
+        "full": {
+          "@": "BrokenPipe",
+          "exception": {
+            "@": "RuntimeException",
+            "message": "the user store is down"
+          },
+          "step": "Turnout\\Demo\\Users\\SaveUser",
+          "name": null
+        }
+      },
+      "ms": 0.126
+    },
+    {
+      "stage": "2",
+      "event": "out",
+      "value": {
+        "type": "Response",
+        "text": "Response(status: 500, body: \"something broke\")",
+        "full": {
+          "@": "Response",
+          "status": 500,
+          "body": "something broke"
+        }
+      },
+      "ms": 0.13
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+    "name": "turnout/schemas",
+    "description": "JSON Schemas of Turnout's documents: a pipeline (turnout.pipeline/1) and a run of it (turnout.trace/1)",
+    "type": "library",
+    "keywords": ["json-schema", "pipeline", "trace", "railway-oriented programming"],
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "opis/json-schema": "^2.6",
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Turnout\\Schemas\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Turnout\\Schemas\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

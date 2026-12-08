@@ -1,0 +1,13 @@
+# turnout/schemas
+
+The JSON Schemas of the two documents the pipeline library writes (`turnout.pipeline/1`,
+`turnout.trace/1`), for PHP (Composer) and JavaScript (npm) alike.
+
+- `pipeline.schema.json`, `trace.schema.json`: the contract. Strict (`additionalProperties: false`):
+  a new field means a new format version. Changing one: change the library's writer and its docs
+  (`docs/json.md`) with it, run `npm run types`, commit `types/index.d.ts`.
+- Tests: `vendor/bin/phpunit` (opis/json-schema), `vendor/bin/phpstan analyse` (level max),
+  `npm test` (ajv; also checks `types/index.d.ts` is what the schemas give). Both suites read
+  `tests/documents/` (must pass) and `tests/invalid.json` (each case must fail).
+- `tests/documents/` are documents the library wrote; when the format changes, write them again
+  with the library rather than editing them by hand.
