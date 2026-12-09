@@ -155,5 +155,15 @@
   {"why": "progress on another event", "document": "trace-asked.json", "set": {"/events/5/progress": {"done": 1, "total": 2, "label": null}}},
   {"why": "a progress with a negative count", "document": "trace-asked.json", "set": {"/events/4/progress/done": -1}},
   {"why": "an effect event of an unknown kind", "document": "trace-asked.json", "set": {"/events/3/event": "answered"}},
-  {"why": "effects on a stage that is no step, tee or handler", "document": "pipeline-users.json", "set": {"/stages/0/effects": ["Progress"]}}
+  {"why": "effects on a stage that is no step, tee or handler", "document": "pipeline-users.json", "set": {"/stages/0/effects": ["Progress"]}},
+  {
+    "why": "a type of a kind there is not",
+    "document": "pipeline-types.json",
+    "set": { "/types/User/kind": "trait" }
+  },
+  {
+    "why": "a type's line without its file",
+    "document": "pipeline-types.json",
+    "remove": ["/types/User/file"]
+  }
 ]
