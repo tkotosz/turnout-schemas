@@ -1,0 +1,134 @@
+{
+  "format": "turnout.trace/1",
+  "id": "20261209-184625-652071-3535",
+  "pipeline": "Delete matching users",
+  "version": "b365bed779d1",
+  "label": "users:delete-matching a",
+  "at": "2026-12-09T18:46:25+00:00",
+  "ms": 0.523,
+  "outcome": "value",
+  "failed": false,
+  "input": {
+    "type": "Pattern",
+    "text": "Pattern(prefix: \"a\")",
+    "full": {
+      "@": "Pattern",
+      "prefix": "a"
+    }
+  },
+  "result": {
+    "type": "Deleted",
+    "text": "Deleted(names: list(2))",
+    "full": {
+      "@": "Deleted",
+      "names": [
+        "ada",
+        "alan"
+      ]
+    }
+  },
+  "events": [
+    {
+      "stage": "0",
+      "event": "in",
+      "value": {
+        "type": "Pattern",
+        "text": "Pattern(prefix: \"a\")",
+        "full": {
+          "@": "Pattern",
+          "prefix": "a"
+        }
+      },
+      "ms": 0.285
+    },
+    {
+      "stage": "0",
+      "event": "out",
+      "value": {
+        "type": "Matches",
+        "text": "Matches(names: list(2))",
+        "full": {
+          "@": "Matches",
+          "names": [
+            "ada",
+            "alan"
+          ]
+        }
+      },
+      "ms": 0.341
+    },
+    {
+      "stage": "1",
+      "event": "in",
+      "value": {
+        "type": "Matches",
+        "text": "Matches(names: list(2))",
+        "full": {
+          "@": "Matches",
+          "names": [
+            "ada",
+            "alan"
+          ]
+        }
+      },
+      "ms": 0.354
+    },
+    {
+      "stage": "1",
+      "event": "asked",
+      "value": {
+        "type": "ConfirmDeletion",
+        "text": "ConfirmDeletion(names: list(2))",
+        "full": {
+          "@": "ConfirmDeletion",
+          "names": [
+            "ada",
+            "alan"
+          ]
+        }
+      },
+      "answer": {
+        "type": "bool",
+        "text": "true",
+        "full": true
+      },
+      "ms": 0.467
+    },
+    {
+      "stage": "1",
+      "event": "progress",
+      "value": {
+        "type": "Progress",
+        "text": "Progress(done: 2, total: 2, label: \"Deleting\")",
+        "full": {
+          "@": "Progress",
+          "done": 2,
+          "total": 2,
+          "label": "Deleting"
+        }
+      },
+      "progress": {
+        "done": 2,
+        "total": 2,
+        "label": "Deleting"
+      },
+      "ms": 0.474
+    },
+    {
+      "stage": "1",
+      "event": "out",
+      "value": {
+        "type": "Deleted",
+        "text": "Deleted(names: list(2))",
+        "full": {
+          "@": "Deleted",
+          "names": [
+            "ada",
+            "alan"
+          ]
+        }
+      },
+      "ms": 0.497
+    }
+  ]
+}

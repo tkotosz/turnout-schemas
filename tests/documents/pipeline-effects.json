@@ -1,0 +1,71 @@
+{
+  "format": "turnout.pipeline/1",
+  "name": "Delete matching users",
+  "version": "b365bed779d1",
+  "inputType": "Pattern",
+  "value": [
+    "Deleted",
+    "string"
+  ],
+  "errors": [],
+  "throws": null,
+  "broken": true,
+  "stages": [
+    {
+      "id": "0",
+      "kind": "step",
+      "title": "FindMatches",
+      "detail": "Example\\FindMatches",
+      "inputType": "Pattern",
+      "value": [
+        "Matches"
+      ],
+      "errors": [],
+      "routes": {},
+      "breaks": true,
+      "file": "write.php",
+      "line": 29
+    },
+    {
+      "id": "1",
+      "kind": "step",
+      "title": "DeleteMatches",
+      "detail": "Example\\DeleteMatches",
+      "inputType": "Matches",
+      "value": [
+        "Deleted"
+      ],
+      "errors": [
+        "NotConfirmed"
+      ],
+      "routes": {
+        "NotConfirmed": "2"
+      },
+      "breaks": true,
+      "effects": [
+        "ConfirmDeletion",
+        "Progress"
+      ],
+      "file": "write.php",
+      "line": 36
+    },
+    {
+      "id": "2",
+      "kind": "handler",
+      "title": "NotConfirmed → string",
+      "detail": "closure at write.php:51",
+      "inputType": "NotConfirmed",
+      "value": [
+        "string"
+      ],
+      "errors": [],
+      "routes": {},
+      "breaks": true,
+      "file": "write.php",
+      "line": 51,
+      "takes": [
+        "NotConfirmed"
+      ]
+    }
+  ]
+}

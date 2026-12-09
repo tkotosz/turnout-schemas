@@ -148,5 +148,12 @@
     "why": "a stage's line not a positive number",
     "document": "pipeline-users.json",
     "set": { "/stages/0/file": "src/Api.php", "/stages/0/line": 0 }
-  }
+  },
+  {"why": "an asked event with no answer", "document": "trace-asked.json", "remove": ["/events/3/answer"]},
+  {"why": "an answer on another event", "document": "trace-asked.json", "set": {"/events/2/answer": {"type": "bool"}}},
+  {"why": "a progress event with no progress", "document": "trace-asked.json", "remove": ["/events/4/progress"]},
+  {"why": "progress on another event", "document": "trace-asked.json", "set": {"/events/5/progress": {"done": 1, "total": 2, "label": null}}},
+  {"why": "a progress with a negative count", "document": "trace-asked.json", "set": {"/events/4/progress/done": -1}},
+  {"why": "an effect event of an unknown kind", "document": "trace-asked.json", "set": {"/events/3/event": "answered"}},
+  {"why": "effects on a stage that is no step, tee or handler", "document": "pipeline-users.json", "set": {"/stages/0/effects": ["Progress"]}}
 ]
