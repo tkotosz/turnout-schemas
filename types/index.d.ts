@@ -12,7 +12,7 @@ export type StageId = string;
 export type StageKind =
   "step" | "tee" | "handler" | "pipeline" | "choose" | "all" | "each" | "validateAll" | "validateEach";
 /**
- * Where something is written: the file, relative to the project (src/Users/GetUser.php), or its name only. Never a path from a machine's root.
+ * Where something is written: the file, relative to the project (src/Users/GetUser.php; a package's file where the project's vendor/ has it), or its name only. Never a path from a machine's root.
  */
 export type File = string;
 /**
@@ -23,6 +23,7 @@ export type Line = number;
  * The class whose __invoke() makes the pipeline, by its full name.
  */
 export type MadeBy = string;
+export type TypeKind = "class" | "interface" | "enum";
 
 /**
  * A pipeline (turnout.pipeline/1): its stages in order, with both tracks worked out, so a reader needs no reasoning about types.
@@ -55,6 +56,12 @@ export interface PipelineDocument {
   madeBy?: MadeBy;
   file?: File;
   line?: Line;
+  /**
+   * What the document's type names stand for: each class a stage takes or gives (values, domain errors, a generic's arguments) and the library's own errors, by the short name the document writes. A short name two classes share is left out.
+   */
+  types?: {
+    [k: string]: TypeInfo;
+  };
 }
 export interface Stage {
   id: StageId;
@@ -111,6 +118,31 @@ export interface Pipeline {
   madeBy?: MadeBy;
   file?: File;
   line?: Line;
+}
+export interface TypeInfo {
+  /**
+   * Its full name.
+   */
+  name: string;
+  kind: TypeKind;
+  file?: File;
+  line?: Line;
+  /**
+   * The first sentence of its doc comment.
+   */
+  summary?: string;
+  /**
+   * A class: its public properties and their types (the doc comment's, when it says more).
+   */
+  fields?: TypeField[];
+  /**
+   * An enum: its cases.
+   */
+  cases?: string[];
+}
+export interface TypeField {
+  name: string;
+  type: TypeName;
 }
 
 /**

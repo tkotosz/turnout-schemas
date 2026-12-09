@@ -50,10 +50,41 @@
     "stages": { "type": "array", "items": { "$ref": "#/$defs/stage" } },
     "madeBy": { "$ref": "#/$defs/madeBy" },
     "file": { "$ref": "#/$defs/file" },
-    "line": { "$ref": "#/$defs/line" }
+    "line": { "$ref": "#/$defs/line" },
+    "types": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/typeInfo" },
+      "description": "What the document's type names stand for: each class a stage takes or gives (values, domain errors, a generic's arguments) and the library's own errors, by the short name the document writes. A short name two classes share is left out."
+    }
   },
   "dependentRequired": { "file": ["madeBy"], "line": ["file"] },
   "$defs": {
+    "typeInfo": {
+      "title": "TypeInfo",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind"],
+      "dependentRequired": { "line": ["file"] },
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "Its full name." },
+        "kind": { "title": "TypeKind", "enum": ["class", "interface", "enum"] },
+        "file": { "$ref": "#/$defs/file" },
+        "line": { "$ref": "#/$defs/line" },
+        "summary": { "type": "string", "minLength": 1, "description": "The first sentence of its doc comment." },
+        "fields": {
+          "type": "array",
+          "description": "A class: its public properties and their types (the doc comment's, when it says more).",
+          "items": {
+            "title": "TypeField",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type"],
+            "properties": { "name": { "type": "string", "minLength": 1 }, "type": { "$ref": "#/$defs/type" } }
+          }
+        },
+        "cases": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "An enum: its cases." }
+      }
+    },
     "type": {
       "title": "TypeName",
       "type": "string",
@@ -70,7 +101,7 @@
       "title": "File",
       "type": "string",
       "pattern": "^[^/]",
-      "description": "Where something is written: the file, relative to the project (src/Users/GetUser.php), or its name only. Never a path from a machine's root."
+      "description": "Where something is written: the file, relative to the project (src/Users/GetUser.php; a package's file where the project's vendor/ has it), or its name only. Never a path from a machine's root."
     },
     "line": {
       "title": "Line",
