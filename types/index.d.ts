@@ -83,6 +83,7 @@ export interface Stage {
    */
   breaks: boolean;
   takes?: TypeNames;
+  effects?: TypeNames;
   pipeline?: Pipeline;
   /**
    * `choose`: the pipelines it tries, in order.
@@ -117,9 +118,9 @@ export interface Pipeline {
  */
 export type Outcome = "value" | "error" | "thrown";
 /**
- * The stage took a value, gave one, or threw.
+ * The stage took a value, gave one, or threw; or, in a step marked #[Effects], it asked a question (`asked`, with its `answer`) or reported how far it was (`progress`: only its last report, written when the step ends).
  */
-export type EventKind = "in" | "out" | "failed";
+export type EventKind = "in" | "out" | "failed" | "asked" | "progress";
 
 /**
  * One run of a pipeline (turnout.trace/1): every stage it went through, named by the stage's id in the pipeline's document, on the version it ran on.
@@ -194,8 +195,18 @@ export interface Event {
   stage: string;
   event: EventKind;
   value: Summary;
+  answer?: Summary;
+  progress?: Progress;
   /**
    * The time since the run started, in milliseconds.
    */
   ms: number;
+}
+/**
+ * `progress`: how far it was, kept whether values are kept or not.
+ */
+export interface Progress {
+  done: number;
+  total: number | null;
+  label: string | null;
 }

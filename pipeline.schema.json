@@ -192,6 +192,10 @@
           "$ref": "#/$defs/types",
           "description": "A handler: the errors it takes."
         },
+        "effects": {
+          "$ref": "#/$defs/types",
+          "description": "A step, tee or handler marked #[Effects]: the effects it yields (progress reports, questions), as its declared yield type names them."
+        },
         "pipeline": {
           "$ref": "#/$defs/pipeline",
           "description": "`pipeline`, `each`, `validateEach`, and a `tee` or `handler` given a pipeline: the pipeline it runs."
@@ -240,6 +244,12 @@
           },
           "then": { "required": ["parts"] },
           "else": { "not": { "required": ["parts"] } }
+        },
+        {
+          "if": {
+            "properties": { "kind": { "enum": ["step", "tee", "handler"] } }
+          },
+          "else": { "not": { "required": ["effects"] } }
         }
       ]
     }
