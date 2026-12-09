@@ -119,19 +119,47 @@
         },
         "event": {
           "title": "EventKind",
-          "enum": ["in", "out", "failed"],
-          "description": "The stage took a value, gave one, or threw."
+          "enum": ["in", "out", "failed", "asked", "progress"],
+          "description": "The stage took a value, gave one, or threw; or, in a step marked #[Effects], it asked a question (`asked`, with its `answer`) or reported how far it was (`progress`: only its last report, written when the step ends)."
         },
         "value": {
           "$ref": "#/$defs/summary",
-          "description": "What it took or gave; the exception, when it threw."
+          "description": "What it took or gave; the exception, when it threw; the question, when it asked; the report, for its progress."
+        },
+        "answer": {
+          "$ref": "#/$defs/summary",
+          "description": "`asked`: the answer it got (`null` when nobody answered)."
+        },
+        "progress": {
+          "title": "Progress",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["done", "total", "label"],
+          "properties": {
+            "done": { "type": "integer", "minimum": 0 },
+            "total": { "type": ["integer", "null"], "minimum": 0 },
+            "label": { "type": ["string", "null"] }
+          },
+          "description": "`progress`: how far it was, kept whether values are kept or not."
         },
         "ms": {
           "type": "number",
           "minimum": 0,
           "description": "The time since the run started, in milliseconds."
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "event": { "const": "asked" } } },
+          "then": { "required": ["answer"] },
+          "else": { "not": { "required": ["answer"] } }
+        },
+        {
+          "if": { "properties": { "event": { "const": "progress" } } },
+          "then": { "required": ["progress"] },
+          "else": { "not": { "required": ["progress"] } }
+        }
+      ]
     }
   }
 }
