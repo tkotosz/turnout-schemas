@@ -15,7 +15,7 @@ a new format version (`turnout.pipeline/2`).
 ## In PHP
 
 ```sh
-composer require --dev turnout/schemas
+composer require --dev tkotosz/turnout-schemas
 ```
 
 `Turnout\Schemas\Schemas` gives the files' paths, for any JSON Schema validator that reads draft
@@ -30,6 +30,8 @@ $valid = new Validator()->validate($document, $schema)->isValid();
 ```
 
 ## In JavaScript and TypeScript
+
+The npm package is not published yet: until it is, install it from this repository.
 
 ```sh
 npm install --save-dev @turnout/schemas
