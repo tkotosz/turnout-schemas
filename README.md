@@ -1,5 +1,9 @@
 # Turnout schemas
 
+[![License](https://poser.pugx.org/tkotosz/turnout-schemas/license)](https://packagist.org/packages/tkotosz/turnout-schemas)
+[![Latest Stable Version](https://poser.pugx.org/tkotosz/turnout-schemas/version)](https://packagist.org/packages/tkotosz/turnout-schemas)
+[![CI](https://github.com/tkotosz/turnout-schemas/actions/workflows/ci.yml/badge.svg)](https://github.com/tkotosz/turnout-schemas/actions/workflows/ci.yml)
+
 JSON Schemas (draft 2020-12) of the two documents Turnout's pipeline
 library writes:
 
