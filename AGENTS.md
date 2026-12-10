@@ -1,4 +1,4 @@
-# turnout/schemas
+# tkotosz/turnout-schemas
 
 The JSON Schemas of the two documents the pipeline library writes (`turnout.pipeline/1`,
 `turnout.trace/1`), for PHP (Composer) and JavaScript (npm) alike.

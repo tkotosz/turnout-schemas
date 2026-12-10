@@ -423,7 +423,7 @@
             "errors": [],
             "routes": {},
             "breaks": false,
-            "file": "vendor/turnout/turnout/src/Console/SomethingBroke.php",
+            "file": "vendor/tkotosz/turnout/src/Console/SomethingBroke.php",
             "line": 18,
             "takes": [
                 "BrokenPipe"
@@ -451,7 +451,7 @@
         "BrokenPipe": {
             "name": "Turnout\\Pipeline\\BrokenPipe",
             "kind": "class",
-            "file": "vendor/turnout/pipeline/src/BrokenPipe.php",
+            "file": "vendor/tkotosz/turnout-pipeline/src/BrokenPipe.php",
             "line": 17,
             "summary": "What an exception thrown by a step, tee or error handler becomes: a domain error on the error track, holding the exception and where it came from (`$step`: its class, its function, or the closure's file and line; `$name`: the name it was given, if any), so nothing escapes a pipeline unhandled.",
             "fields": [
@@ -476,7 +476,7 @@
         "Invalid": {
             "name": "Turnout\\Pipeline\\Invalid",
             "kind": "class",
-            "file": "vendor/turnout/pipeline/src/Invalid.php",
+            "file": "vendor/tkotosz/turnout-pipeline/src/Invalid.php",
             "line": 18,
             "summary": "What `Pipeline::validateAll()` and `Pipeline::validateEach()` give when anything failed: one domain error holding every problem, by where it came from: the part's name, or the item's position.",
             "fields": [
@@ -535,14 +535,14 @@
         "NoneAccepted": {
             "name": "Turnout\\Pipeline\\NoneAccepted",
             "kind": "class",
-            "file": "vendor/turnout/pipeline/src/NoneAccepted.php",
+            "file": "vendor/tkotosz/turnout-pipeline/src/NoneAccepted.php",
             "line": 8,
             "summary": "No pipeline of a `Pipeline::choose()` took the input."
         },
         "NotAccepted": {
             "name": "Turnout\\Pipeline\\NotAccepted",
             "kind": "class",
-            "file": "vendor/turnout/pipeline/src/NotAccepted.php",
+            "file": "vendor/tkotosz/turnout-pipeline/src/NotAccepted.php",
             "line": 10,
             "summary": "What a guard step returns when a pipeline does not take its input: `Pipeline::choose()` tries the next one.",
             "fields": [
@@ -555,7 +555,7 @@
         "Outcome": {
             "name": "Turnout\\Console\\Outcome",
             "kind": "class",
-            "file": "vendor/turnout/turnout/src/Console/Outcome.php",
+            "file": "vendor/tkotosz/turnout/src/Console/Outcome.php",
             "line": 15,
             "summary": "What a console command's pipeline gives back: the exit code and the messages to write, in order.",
             "fields": [
