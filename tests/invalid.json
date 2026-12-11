@@ -165,5 +165,20 @@
     "why": "a type's line without its file",
     "document": "pipeline-types.json",
     "remove": ["/types/User/file"]
+  },
+  {
+    "why": "answering without what makes its answers",
+    "document": "pipeline-answering.json",
+    "remove": ["/stages/0/answers"]
+  },
+  {
+    "why": "answering without its pipeline",
+    "document": "pipeline-answering.json",
+    "remove": ["/stages/0/pipeline"]
+  },
+  {
+    "why": "answers on a stage that is not answering",
+    "document": "pipeline-answering.json",
+    "set": { "/stages/0/pipeline/stages/0/answers": "Example\\ConfirmFromRequest" }
   }
 ]

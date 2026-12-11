@@ -183,7 +183,8 @@
             "all",
             "each",
             "validateAll",
-            "validateEach"
+            "validateEach",
+            "answering"
           ]
         },
         "title": {
@@ -229,7 +230,11 @@
         },
         "pipeline": {
           "$ref": "#/$defs/pipeline",
-          "description": "`pipeline`, `each`, `validateEach`, and a `tee` or `handler` given a pipeline: the pipeline it runs."
+          "description": "`pipeline`, `each`, `validateEach`, `answering`, and a `tee` or `handler` given a pipeline: the pipeline it runs."
+        },
+        "answers": {
+          "type": "string",
+          "description": "`answering`: what makes the answers its pipeline's questions get first (a class, a function, a closure with its file's name and line); the questions they do not answer go on to the run's answers."
         },
         "choices": {
           "type": "array",
@@ -251,10 +256,15 @@
         {
           "if": {
             "properties": {
-              "kind": { "enum": ["pipeline", "each", "validateEach"] }
+              "kind": { "enum": ["pipeline", "each", "validateEach", "answering"] }
             }
           },
           "then": { "required": ["pipeline"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "answering" } } },
+          "then": { "required": ["answers"] },
+          "else": { "not": { "required": ["answers"] } }
         },
         {
           "if": {
