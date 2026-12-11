@@ -67,7 +67,14 @@ final class SchemasTest extends TestCase
 
     public function testAFormatGivesItsSchema(): void
     {
-        self::assertSame([Schemas::pipeline(), Schemas::trace(), null], [Schemas::of('turnout.pipeline/1'), Schemas::of('turnout.trace/1'), Schemas::of('turnout.pipeline/2')]);
+        self::assertSame(
+            [Schemas::pipeline(), Schemas::trace(), null],
+            [
+                Schemas::of('turnout.pipeline/1'),
+                Schemas::of('turnout.trace/1'),
+                Schemas::of('turnout.pipeline/2'),
+            ],
+        );
         $schema = self::read(Schemas::pipeline());
         self::assertInstanceOf(\stdClass::class, $schema);
         self::assertSame('urn:turnout:pipeline:1', $schema->{'$id'});
@@ -95,7 +102,10 @@ final class SchemasTest extends TestCase
     /** Sets (or removes) what a JSON pointer points to. */
     private static function change(mixed &$document, string $pointer, mixed $value, bool $remove = false): void
     {
-        $keys = array_map(static fn (string $key): string => str_replace(['~1', '~0'], ['/', '~'], $key), explode('/', substr($pointer, 1)));
+        $keys = array_map(
+            static fn (string $key): string => str_replace(['~1', '~0'], ['/', '~'], $key),
+            explode('/', substr($pointer, 1)),
+        );
         $last = array_pop($keys);
         $at = &$document;
         foreach ($keys as $key) {
