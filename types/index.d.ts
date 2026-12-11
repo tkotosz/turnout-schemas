@@ -10,7 +10,7 @@ export type TypeNames = TypeName[];
  */
 export type StageId = string;
 export type StageKind =
-  "step" | "tee" | "handler" | "pipeline" | "choose" | "all" | "each" | "validateAll" | "validateEach";
+  "step" | "tee" | "handler" | "pipeline" | "choose" | "all" | "each" | "validateAll" | "validateEach" | "answering";
 /**
  * Where something is written: the file, relative to the project (src/Users/GetUser.php; a package's file where the project's vendor/ has it), or its name only. Never a path from a machine's root.
  */
@@ -92,6 +92,10 @@ export interface Stage {
   takes?: TypeNames;
   effects?: TypeNames;
   pipeline?: Pipeline;
+  /**
+   * `answering`: what makes the answers its pipeline's questions get first (a class, a function, a closure with its file's name and line); the questions they do not answer go on to the run's answers.
+   */
+  answers?: string;
   /**
    * `choose`: the pipelines it tries, in order.
    */
