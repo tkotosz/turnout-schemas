@@ -8,6 +8,7 @@ use Opis\JsonSchema\Errors\ErrorFormatter;
 use Opis\JsonSchema\Validator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 use Turnout\Schemas\Schemas;
 
 /**
@@ -38,7 +39,7 @@ final class SchemasTest extends TestCase
         $cases = json_decode((string) file_get_contents(__DIR__ . '/invalid.json'), false, flags: JSON_THROW_ON_ERROR);
         assert(is_array($cases));
         foreach ($cases as $case) {
-            assert($case instanceof \stdClass && is_string($case->why) && is_string($case->document));
+            assert($case instanceof stdClass && is_string($case->why) && is_string($case->document));
             /** @var array<string, mixed> $set */
             $set = isset($case->set) ? (array) $case->set : [];
             /** @var list<string> $remove */
@@ -76,7 +77,7 @@ final class SchemasTest extends TestCase
             ],
         );
         $schema = self::read(Schemas::pipeline());
-        self::assertInstanceOf(\stdClass::class, $schema);
+        self::assertInstanceOf(stdClass::class, $schema);
         self::assertSame('urn:turnout:pipeline:1', $schema->{'$id'});
     }
 
@@ -93,7 +94,7 @@ final class SchemasTest extends TestCase
     {
         $schema = str_starts_with(basename($file), 'trace-') ? Schemas::trace() : Schemas::pipeline();
         $read = self::read($schema);
-        self::assertInstanceOf(\stdClass::class, $read);
+        self::assertInstanceOf(stdClass::class, $read);
         $error = new Validator()->validate($document, $read)->error();
 
         return $error === null ? [] : new ErrorFormatter()->formatKeyed($error);
@@ -113,12 +114,12 @@ final class SchemasTest extends TestCase
                 self::assertArrayHasKey((int) $key, $at, "no $pointer");
                 $at = &$at[(int) $key];
             } else {
-                self::assertInstanceOf(\stdClass::class, $at, "no $pointer");
+                self::assertInstanceOf(stdClass::class, $at, "no $pointer");
                 self::assertTrue(property_exists($at, $key), "no $pointer");
                 $at = &$at->{$key};
             }
         }
-        self::assertTrue($at instanceof \stdClass, "no $pointer");
+        self::assertTrue($at instanceof stdClass, "no $pointer");
         if ($remove) {
             self::assertTrue(property_exists($at, $last), "no $pointer");
             unset($at->{$last});
