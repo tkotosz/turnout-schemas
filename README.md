@@ -62,7 +62,7 @@ The types describe the shape; the rules by a stage's kind (a handler lists the e
 
 ```sh
 composer install && vendor/bin/phpunit && vendor/bin/phpstan analyse   # opis/json-schema
-vendor/bin/phpcs                                                       # code style (PSR-12); vendor/bin/phpcbf fixes it
+vendor/bin/phpcs                                                       # code style (PSR-12, classes imported with use); vendor/bin/phpcbf fixes it
 npm install && npm test                                                # ajv, and the types up to date
 npm run types                                                          # after changing a schema
 ```
