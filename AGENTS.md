@@ -1,7 +1,8 @@
 # tkotosz/turnout-schemas
 
 The JSON Schemas of the two documents the pipeline library writes (`turnout.pipeline/1`,
-`turnout.trace/1`), for PHP (Composer) and JavaScript (npm) alike.
+`turnout.trace/1`), for PHP and JavaScript alike: a Composer package, not published to npm
+(`package.json` is private: it holds the JavaScript tests and the types' generator).
 
 - `pipeline.schema.json`, `trace.schema.json`: the contract. Strict (`additionalProperties: false`):
   a new field means a new format version (before the first release, optional fields such as a

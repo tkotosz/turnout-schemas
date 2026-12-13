@@ -35,19 +35,23 @@ $valid = new Validator()->validate($document, $schema)->isValid();
 
 ## In JavaScript and TypeScript
 
-The npm package is not published yet: until it is, install it from this repository.
+The schemas are not published on npm: take the two schema files and their TypeScript types,
+generated from them (`types/index.d.ts`), from this repository, or from the Composer package where
+a project has it (`vendor/tkotosz/turnout-schemas/`). There, TypeScript finds the types through a
+`paths` entry in `tsconfig.json`:
 
-```sh
-npm install --save-dev @turnout/schemas
+```json
+{
+  "compilerOptions": {
+    "paths": { "@turnout/schemas/types": ["./vendor/tkotosz/turnout-schemas/types/index.d.ts"] }
+  }
+}
 ```
-
-The schemas as `@turnout/schemas/pipeline.schema.json` and `@turnout/schemas/trace.schema.json`,
-and their types, generated from them, as `@turnout/schemas/types`:
 
 ```ts
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import pipelineSchema from '@turnout/schemas/pipeline.schema.json' with { type: 'json' };
+import pipelineSchema from './vendor/tkotosz/turnout-schemas/pipeline.schema.json' with { type: 'json' };
 import type { PipelineDocument } from '@turnout/schemas/types';
 
 const ajv = new Ajv2020({ allowUnionTypes: true });   // a value kept in full is any JSON
