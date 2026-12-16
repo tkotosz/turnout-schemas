@@ -180,5 +180,20 @@
     "why": "answers on a stage that is not answering",
     "document": "pipeline-answering.json",
     "set": { "/stages/0/pipeline/stages/0/answers": "Example\\ConfirmFromRequest" }
+  },
+  {
+    "why": "where it threw without a line",
+    "document": "trace-thrown-at.json",
+    "remove": ["/events/1/value/at/line"]
+  },
+  {
+    "why": "where it threw with a field the format does not have",
+    "document": "trace-thrown-at.json",
+    "set": { "/events/1/value/at/column": 4 }
+  },
+  {
+    "why": "where the project called a package without a file",
+    "document": "trace-thrown-at.json",
+    "remove": ["/events/1/value/at/from/file"]
   }
 ]
