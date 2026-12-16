@@ -200,7 +200,7 @@ export interface TraceDocument {
   events: Event[];
 }
 /**
- * What a trace keeps of a value: its type, whether it is a domain error or a BrokenPipe, and only when values are kept, a short text and the value itself.
+ * What a trace keeps of a value: its type, whether it is a domain error or a BrokenPipe, where an exception was thrown, and only when values are kept, a short text and the value itself.
  */
 export interface Summary {
   /**
@@ -215,6 +215,23 @@ export interface Summary {
    * It is a BrokenPipe (an exception in a step).
    */
   broken?: true;
+  /**
+   * An exception, or a BrokenPipe: where it was thrown (`getFile()`, `getLine()`), kept whether values are kept or not.
+   */
+  at?: {
+    /**
+     * The file: relative to the project's root when the run was recorded with one (`src/Infrastructure/Users.php`), as PHP gave it otherwise.
+     */
+    file: string;
+    line: number;
+    /**
+     * When it was thrown in an installed package (under `vendor/`): the nearest place of its stack trace outside `vendor/`, the project's own code that called into the package.
+     */
+    from?: {
+      file: string;
+      line: number;
+    };
+  };
   /**
    * The value, short, as people read it (values kept only).
    */

@@ -79,7 +79,7 @@
   "$defs": {
     "summary": {
       "title": "Summary",
-      "description": "What a trace keeps of a value: its type, whether it is a domain error or a BrokenPipe, and only when values are kept, a short text and the value itself.",
+      "description": "What a trace keeps of a value: its type, whether it is a domain error or a BrokenPipe, where an exception was thrown, and only when values are kept, a short text and the value itself.",
       "type": "object",
       "additionalProperties": false,
       "required": ["type"],
@@ -95,6 +95,29 @@
         "broken": {
           "const": true,
           "description": "It is a BrokenPipe (an exception in a step)."
+        },
+        "at": {
+          "description": "An exception, or a BrokenPipe: where it was thrown (`getFile()`, `getLine()`), kept whether values are kept or not.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "line"],
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "The file: relative to the project's root when the run was recorded with one (`src/Infrastructure/Users.php`), as PHP gave it otherwise."
+            },
+            "line": { "type": "integer", "minimum": 0 },
+            "from": {
+              "description": "When it was thrown in an installed package (under `vendor/`): the nearest place of its stack trace outside `vendor/`, the project's own code that called into the package.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "line"],
+              "properties": {
+                "file": { "type": "string" },
+                "line": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
         },
         "text": {
           "type": "string",
